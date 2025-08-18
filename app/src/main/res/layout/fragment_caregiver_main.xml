@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="요양원 관리 시스템"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="16dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="안녕하세요, 요양원 직원님"
+        android:textSize="16sp"
+        android:layout_marginBottom="30dp" />
+
+    <Button
+        android:id="@+id/btn_recipient_list"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="수급자 리스트"
+        android:textSize="16sp"
+        android:layout_marginBottom="16dp" />
+
+    <Button
+        android:id="@+id/btn_notices"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="공지사항"
+        android:textSize="16sp"
+        android:layout_marginBottom="16dp" />
+
+    <Button
+        android:id="@+id/btn_consultation_schedule"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="면담/면회/상담 일정"
+        android:textSize="16sp"
+        android:layout_marginBottom="16dp" />
+
+    <Button
+        android:id="@+id/btn_schedule_management"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="일정 관리"
+        android:textSize="16sp" />
+
+</LinearLayout>

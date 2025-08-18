@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/white">
+
+    <!-- Header -->
+    <TextView
+        android:id="@+id/tv_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="환자 상세 정보"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:padding="16dp"
+        android:background="@color/purple_500"
+        android:textColor="@color/white" />
+
+    <!-- Content Card -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="16dp"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="4dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/tv_patient_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="김영희"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="16dp" />
+
+                <TextView
+                    android:id="@+id/tv_patient_info"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="환자 정보가 여기에 표시됩니다"
+                    android:textSize="16sp"
+                    android:lineSpacingExtra="4dp"
+                    android:layout_marginBottom="24dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="정보 입력 메뉴"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="16dp" />
+
+                <Button
+                    android:id="@+id/btn_meal_record"
+                    android:layout_width="match_parent"
+                    android:layout_height="60dp"
+                    android:text="급여 내역 입력"
+                    android:textSize="16sp"
+                    android:layout_marginBottom="12dp"
+                    android:backgroundTint="@color/purple_500" />
+
+                <Button
+                    android:id="@+id/btn_activity_record"
+                    android:layout_width="match_parent"
+                    android:layout_height="60dp"
+                    android:text="활동 프로그램 입력"
+                    android:textSize="16sp"
+                    android:layout_marginBottom="12dp"
+                    android:backgroundTint="@color/teal_700" />
+
+                <Button
+                    android:id="@+id/btn_individual_notice"
+                    android:layout_width="match_parent"
+                    android:layout_height="60dp"
+                    android:text="개별 공지 작성"
+                    android:textSize="16sp"
+                    android:backgroundTint="@color/purple_700" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+    </ScrollView>
+
+</LinearLayout>
