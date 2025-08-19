@@ -11,7 +11,6 @@
 
 ## 🎯 개발 방향
 - **깡통 UI 디자인**: 기본적인 화면 전환과 네비게이션에 집중
-- **참고 프로젝트**: `C:\Users\hking\AndroidStudioProjects\codereleif1` 의 UI 구조 분석 및 적용
 - **Korean 언어**: 모든 UI 요소는 한국어로 구현
 - **Material Design**: 일관된 디자인 시스템 적용
 
