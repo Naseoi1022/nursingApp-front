@@ -67,6 +67,7 @@ MainActivity (메인 화면)
 
 **CaregiverMainFragment**
 - [x] 4개 메뉴 버튼: 수급자 리스트, 공지사항, 면담/면회/상담 일정, 일정 관리
+- [x] 공지사항 버튼: WriteNoticeFragment로 직접 연결 (codeRelef1 참조 구현 패턴)
 
 **PatientListFragment (직원용)**
 - [x] 역할 기반 버튼 기능 차별화
@@ -174,7 +175,7 @@ res/layout/
 ```
 로그인 (Caregiver) → CaregiverMainFragment
 ├── 수급자 리스트 → PatientListFragment → 소식 작성 / 보호자 연락
-├── 공지사항 → NoticeListFragment
+├── 공지사항 → WriteNoticeFragment (직접 공지사항 작성)
 ├── 면담/면회/상담 일정 → ScheduleFragment
 └── 일정 관리 → ScheduleFragment (관리 모드)
 ```
@@ -287,6 +288,22 @@ res/layout/
 
 ---
 
-*마지막 업데이트: 2024년 1월*
+## 📈 최근 변경 사항
+
+### 2024-01-19: Caregiver 공지사항 네비게이션 개선
+**변경 내용**: `CaregiverMainFragment.java:52-54`
+- **이전**: 공지사항 버튼 → `NoticeListFragment` (공지사항 목록 조회)
+- **현재**: 공지사항 버튼 → `WriteNoticeFragment` (공지사항 직접 작성)
+
+**배경**: codeRelef1 프로젝트의 `WriteNoticeScreenPreview` 패턴을 참조하여 caregiver가 공지사항을 클릭할 때 바로 작성 화면으로 이동하도록 수정. 보호자는 여전히 공지사항 조회만 가능하며, 직원은 공지사항 작성에 직접 접근 가능.
+
+**영향받는 파일**:
+- `CaregiverMainFragment.java` - 네비게이션 로직 수정
+- `CLAUDE.md` - 아키텍처 문서 업데이트
+- `IMPLEMENTATION_PROGRESS.md` - 구현 현황 문서 업데이트
+
+---
+
+*마지막 업데이트: 2024년 1월 19일*
 *프로젝트 경로: C:\CodeRelief*
 *참고 프로젝트: C:\Users\hking\AndroidStudioProjects\codereleif1*

@@ -18,6 +18,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.coderelief.R;
+import com.example.coderelief.adapters.CalendarAdapter;
 import android.widget.Toast;
 
 import java.text.SimpleDateFormat;
@@ -41,6 +42,7 @@ public class ScheduleFragment extends Fragment {
     private Calendar selectedDate;
     private SimpleDateFormat monthFormat;
     private SimpleDateFormat dateFormat;
+    private CalendarAdapter calendarAdapter;
     
     @Nullable
     @Override
@@ -175,14 +177,12 @@ public class ScheduleFragment extends Fragment {
     }
     
     private void setupCalendar() {
-        // TODO: Set up custom calendar adapter
-        // CalendarAdapter adapter = new CalendarAdapter(getContext(), currentCalendar);
-        // gvCalendar.setAdapter(adapter);
+        calendarAdapter = new CalendarAdapter(getContext(), currentCalendar);
+        gvCalendar.setAdapter(calendarAdapter);
         
         gvCalendar.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-                // TODO: Handle calendar date selection
                 onDateSelected(position);
             }
         });
@@ -197,17 +197,25 @@ public class ScheduleFragment extends Fragment {
     }
     
     private void updateCalendar() {
-        // TODO: Update calendar adapter with new month data
-        // adapter.updateMonth(currentCalendar);
+        if (calendarAdapter != null) {
+            calendarAdapter.updateMonth(currentCalendar);
+        }
     }
     
     private void onDateSelected(int position) {
-        // TODO: Calculate selected date from grid position
-        // Update selectedDate calendar
-        // selectedDate.set(year, month, day);
-        
-        updateSelectedDateDisplay();
-        loadDailySchedule();
+        if (calendarAdapter != null) {
+            calendarAdapter.setSelectedPosition(position);
+            CalendarAdapter.CalendarDay selectedDay = calendarAdapter.getSelectedDay();
+            
+            if (selectedDay != null && selectedDay.dayNumber > 0 && selectedDay.isCurrentMonth) {
+                selectedDate.set(Calendar.YEAR, currentCalendar.get(Calendar.YEAR));
+                selectedDate.set(Calendar.MONTH, currentCalendar.get(Calendar.MONTH));
+                selectedDate.set(Calendar.DAY_OF_MONTH, selectedDay.dayNumber);
+                
+                updateSelectedDateDisplay();
+                loadDailySchedule();
+            }
+        }
     }
     
     private void loadScheduleData() {

@@ -49,7 +49,7 @@ public class CaregiverMainFragment extends Fragment {
         });
         
         btnNotices.setOnClickListener(v -> {
-            NoticeListFragment fragment = new NoticeListFragment();
+            WriteNoticeFragment fragment = new WriteNoticeFragment();
             ((DashboardActivity) requireActivity()).navigateToFragment(fragment);
         });
         
