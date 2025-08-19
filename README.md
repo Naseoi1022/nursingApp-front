@@ -1,11 +1,21 @@
 # CodeRelief 프로젝트 구현 진행 상황
 
 ## 📋 프로젝트 개요
-**CodeRelief**는 요양원 관리 시스템으로, 보호자와 요양원 직원 간의 소통과 환자 관리를 위한 Android 애플리케이션입니다.
+**CodeRelief**는 한국의 초고령사회(2024년 21.6% → 2030년 25.5% 노인인구) 대응을 위한 요양원 신뢰도 향상 시스템입니다. 요양원과 보호자 간의 소통 부족 문제를 해결하고 투명성을 높이는 Android 애플리케이션입니다.
+
+### 프로젝트 비전 (안심:코드 팀)
+- **문제 인식**: 요양원에 대한 보호자 불안과 불신 해소
+- **핵심 가치**: 실시간 활동 공유, 건강 모니터링, 직접 소통을 통한 투명성 구현
+- **타겟 사용자**: 50-60대 가족 보호자 (단순하고 접근하기 쉬운 인터페이스 설계)
 
 ### 주요 사용자 그룹
-- **보호자 (Guardian)**: 가족의 요양원 생활 정보 조회
-- **요양원 직원 (Caregiver)**: 환자 정보 입력 및 관리
+- **보호자 (Guardian)**: 가족의 요양원 생활 정보 실시간 조회 및 소통
+- **요양원 직원 (Caregiver)**: 환자 정보 입력, 관리 및 보호자와의 소통
+
+### 핵심 차별화 요소
+- 기존 개별 기능 앱들과 달리 **통합 서비스** 제공
+- 보호자 안심 서비스 + 요양원 업무 효율성 동시 개선
+- 실시간 환자 모니터링 및 사진/활동 공유 기능
 
 ---
 
@@ -13,6 +23,8 @@
 - **깡통 UI 디자인**: 기본적인 화면 전환과 네비게이션에 집중
 - **Korean 언어**: 모든 UI 요소는 한국어로 구현
 - **Material Design**: 일관된 디자인 시스템 적용
+- **기술 스택 일관성**: Android Studio + Spring Boot + MySQL + AWS EC2
+- **50-60대 친화적 UX**: 신체적 노화를 고려한 단순하고 직관적인 인터페이스
 
 ---
 
@@ -43,7 +55,6 @@ MainActivity (메인 화면)
 - [x] 기본 Fragment들 구조 정의
 
 ### 2. 보호자 (Guardian) 화면 구현
-#### 참고: `GuardianAdditionalScreens.kt`
 
 **GuardianMainFragment**
 - [x] 4개 메뉴 버튼: 내가족보기, 소식메뉴, 요양원과 채팅, 일정확인
@@ -62,11 +73,10 @@ MainActivity (메인 화면)
 - [x] 깔끔한 카드 기반 레이아웃
 
 ### 3. 요양원 직원 (Caregiver) 화면 구현
-#### 참고: `CaregiverAdditionalScreens.kt`
 
 **CaregiverMainFragment**
 - [x] 4개 메뉴 버튼: 수급자 리스트, 공지사항, 면담/면회/상담 일정, 일정 관리
-- [x] 공지사항 버튼: WriteNoticeFragment로 직접 연결 (codeRelef1 참조 구현 패턴)
+- [x] 공지사항 버튼: WriteNoticeFragment로 직접 연결 (효율적인 워크플로우)
 
 **PatientListFragment (직원용)**
 - [x] 역할 기반 버튼 기능 차별화
@@ -104,6 +114,13 @@ MainActivity (메인 화면)
 - [x] management_mode 파라미터로 기능 구분
 - [x] 캘린더 기반 일정 관리
 - [x] 대기 중인 신청 표시 (직원용)
+
+**ChatFragment**
+- [x] 기본 채팅 UI 구조 (header, 메시지 영역, 입력 영역)
+- [x] 역할 기반 채팅방 설정 (guardian/caregiver/care_center)
+- [x] 실시간 메시징 준비 (WebSocket 연동 대기)
+- [x] 파일 첨부 기능 준비
+- [x] ~~빠른 답장 기능 제거~~ (사용자 피드백 반영)
 
 ---
 
@@ -213,6 +230,15 @@ res/layout/
 
 ## 🚧 미완성/예정 작업
 
+### 📋 팀 작업 계획 및 버튼 기능 매핑 (진행 중)
+- [x] ~~프로젝트 배경 지식 분석 완료~~ (PDF 문서 기반)
+- [x] ~~기술 스택별 버튼 기능 매핑 문서 작성~~ (58개 버튼 분석)
+- [x] ~~데이터베이스 스키마 설계~~ (7개 테이블, 조원 협의 완료)
+- [ ] **팀원 구현 UI 파일 분석 및 실제 버튼 ID 매핑** (대기 중)
+- [ ] 채팅 시스템용 테이블 추가 (chat_room, chat_message)
+- [ ] Spring Boot API 엔드포인트 설계
+- [ ] 팀원별 버튼 기능 구현 시작
+
 ### 단기 작업 (UI 구조 완성)
 - [ ] NewsWriteFragment 구현 (소식 작성 화면)
 - [ ] FindCareCenterFragment 상세 구현
@@ -220,12 +246,13 @@ res/layout/
 - [ ] NoticeListFragment 공지사항 목록
 
 ### 중기 작업 (기능 개선)
-- [ ] 실제 데이터베이스 연동
-- [ ] 네트워크 API 통신
-- [ ] 이미지 업로드 기능 구현
-- [ ] 실시간 채팅 기능
-- [ ] 캘린더 컴포넌트 개선
-- [ ] 사용자 인증 시스템
+- [ ] MySQL 데이터베이스 연동 (7개 기본 테이블 + 채팅 테이블)
+- [ ] Spring Boot REST API 구축
+- [ ] AWS S3 이미지 업로드 구현
+- [ ] Spring Boot WebSocket + STOMP 실시간 채팅
+- [ ] Room Database 로컬 데이터 캐싱
+- [ ] Glide 이미지 로딩 및 압축
+- [ ] 사용자 인증 시스템 (JWT)
 
 ### 장기 작업 (고도화)
 - [ ] 푸시 알림 시스템
@@ -282,12 +309,29 @@ res/layout/
 ### 📊 진행률
 - **UI 구조**: 85% 완성
 - **기본 네비게이션**: 90% 완성  
-- **데이터 연동**: 10% (Mock 데이터만)
-- **고급 기능**: 5%
+- **팀 협업 체계**: 80% 완성 (문서화, 버튼 매핑, DB 스키마)
+- **데이터 연동**: 15% (DB 스키마 설계 완료)
+- **버튼 기능 구현**: 31% (58개 중 18개 완료)
+- **고급 기능**: 10%
 
 ---
 
 ## 📈 최근 변경 사항
+
+### v3: 프로젝트 배경 지식 통합 및 팀 협업 체계 구축 (2025-08-19)
+**주요 업데이트**:
+- [x] **배경 지식 통합**: 안심:코드 팀 원본 제안서 및 발표자료 분석 완료
+- [x] **기술 스택 표준화**: Android Studio + Spring Boot + MySQL + AWS 일관성 확보
+- [x] **버튼 기능 매핑**: 58개 버튼 분석 및 4개 팀원별 담당 영역 분배
+- [x] **데이터베이스 설계**: 7개 기본 테이블 스키마 (조원 협의 완료)
+- [x] **팀 협업 문서**: 충돌 방지 가이드라인 및 표준화 규칙 수립
+- [x] **채팅 UI 개선**: 빠른 답장 버튼 제거 (사용자 피드백 반영)
+
+**새로 생성된 문서**:
+- `docs/FRAGMENT_BUTTON_MAPPING.md` - 58개 버튼 기능 상세 매핑
+- `docs/BUTTON_ASSIGNMENTS.md` - 팀원별 버튼 구현 배정표
+- `docs/TEAM_COORDINATION_URGENT.md` - 팀 작업 조정 가이드
+- `docs/DATABASE_SCHEMA.md` - DB 스키마 및 버튼 매핑
 
 ### v2: Caregiver 공지사항 네비게이션 개선
 **변경 내용**: `CaregiverMainFragment.java:52-54`
@@ -303,6 +347,30 @@ res/layout/
 
 ---
 
-*마지막 업데이트: 2024년 1월 19일*
-*프로젝트 경로: C:\CodeRelief*
-*참고 프로젝트: C:\Users\hking\AndroidStudioProjects\codereleif1*
+---
+
+## 📚 프로젝트 문서 구조
+
+### 📁 docs/ 폴더
+- `FRAGMENT_BUTTON_MAPPING.md` - 15개 Fragment별 58개 버튼 상세 매핑
+- `BUTTON_ASSIGNMENTS.md` - 4개 팀원별 버튼 구현 배정 및 기술 요구사항
+- `DATABASE_SCHEMA.md` - MySQL 스키마 설계 및 버튼-테이블 매핑
+- `TEAM_COORDINATION_URGENT.md` - 팀 작업 충돌 방지 가이드라인
+
+### 📁 backgroundknowledge/ 폴더 (gitignore)
+- `발표자료.pdf` - 안심:코드 팀 프로젝트 발표자료
+- `개발제안서.pdf` - 상세 프로젝트 제안서
+- `projectTable.txt` - 데이터베이스 테이블 스키마 (조원 협의)
+
+### 🎯 다음 단계
+1. **팀원 UI 파일 분석**: 실제 구현된 버튼 ID로 매핑 업데이트 예정
+2. **Spring Boot API 설계**: RESTful 엔드포인트 정의
+3. **채팅 테이블 추가**: chat_room, chat_message 스키마 협의
+4. **개별 기능 구현 시작**: 팀원별 담당 영역 개발 착수
+
+---
+
+*마지막 업데이트: 2025년 8월 19일*  
+*프로젝트 경로: C:\CodeRelief*  
+*프로젝트: 안심:코드 팀 (초고령사회 대응 요양원 신뢰도 향상 시스템)*  
+*기술 스택: Android Studio (Java) + Spring Boot + MySQL + AWS EC2*

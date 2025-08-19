@@ -9,7 +9,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
-import android.widget.HorizontalScrollView;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -34,8 +33,6 @@ public class ChatFragment extends Fragment {
     private ImageButton btnAttachment;
     private TextInputEditText etMessageInput;
     private FloatingActionButton fabSendMessage;
-    private HorizontalScrollView hsvQuickReplies;
-    private Button btnQuickReply1, btnQuickReply2, btnQuickReply3;
     
     private String chatType; // "guardian", "caregiver", "care_center"
     private int patientId;
@@ -76,10 +73,6 @@ public class ChatFragment extends Fragment {
         btnAttachment = view.findViewById(R.id.btn_attachment);
         etMessageInput = view.findViewById(R.id.et_message_input);
         fabSendMessage = view.findViewById(R.id.fab_send_message);
-        hsvQuickReplies = view.findViewById(R.id.hsv_quick_replies);
-        btnQuickReply1 = view.findViewById(R.id.btn_quick_reply_1);
-        btnQuickReply2 = view.findViewById(R.id.btn_quick_reply_2);
-        btnQuickReply3 = view.findViewById(R.id.btn_quick_reply_3);
     }
     
     private void getArgumentsData() {
@@ -101,22 +94,18 @@ public class ChatFragment extends Fragment {
             case "guardian":
                 tvChatUserName.setText("보호자");
                 tvChatStatus.setText("온라인");
-                setupGuardianQuickReplies();
                 break;
             case "caregiver":
                 tvChatUserName.setText("요양보호사");
                 tvChatStatus.setText("온라인");
-                setupCaregiverQuickReplies();
                 break;
             case "care_center":
                 tvChatUserName.setText("요양원");
                 tvChatStatus.setText("온라인");
-                setupCareCenterQuickReplies();
                 break;
             default:
                 tvChatUserName.setText("채팅");
                 tvChatStatus.setText("온라인");
-                hsvQuickReplies.setVisibility(View.GONE);
                 break;
         }
         
@@ -136,11 +125,6 @@ public class ChatFragment extends Fragment {
             // TODO: Show chat menu options
             showChatMenu();
         });
-        
-        // Quick reply buttons
-        btnQuickReply1.setOnClickListener(v -> sendQuickReply(btnQuickReply1.getText().toString()));
-        btnQuickReply2.setOnClickListener(v -> sendQuickReply(btnQuickReply2.getText().toString()));
-        btnQuickReply3.setOnClickListener(v -> sendQuickReply(btnQuickReply3.getText().toString()));
     }
     
     private void setupMessageInput() {
@@ -184,26 +168,6 @@ public class ChatFragment extends Fragment {
         // rvChatMessages.setAdapter(adapter);
     }
     
-    private void setupGuardianQuickReplies() {
-        hsvQuickReplies.setVisibility(View.VISIBLE);
-        btnQuickReply1.setText("안녕하세요");
-        btnQuickReply2.setText("상태 확인 부탁드립니다");
-        btnQuickReply3.setText("감사합니다");
-    }
-    
-    private void setupCaregiverQuickReplies() {
-        hsvQuickReplies.setVisibility(View.VISIBLE);
-        btnQuickReply1.setText("안녕하세요");
-        btnQuickReply2.setText("건강상태 양호합니다");
-        btnQuickReply3.setText("확인했습니다");
-    }
-    
-    private void setupCareCenterQuickReplies() {
-        hsvQuickReplies.setVisibility(View.VISIBLE);
-        btnQuickReply1.setText("문의사항이 있으시면 언제든 연락주세요");
-        btnQuickReply2.setText("상담 가능합니다");
-        btnQuickReply3.setText("감사합니다");
-    }
     
     private void loadChatMessages() {
         // TODO: Load chat messages from database/API
@@ -243,10 +207,6 @@ public class ChatFragment extends Fragment {
         }
     }
     
-    private void sendQuickReply(String message) {
-        etMessageInput.setText(message);
-        sendMessage();
-    }
     
     private void sendTypingIndicator() {
         // TODO: Send typing indicator to other party via real-time messaging

@@ -152,51 +152,5 @@
 
     </LinearLayout>
 
-    <!-- Quick Replies (Optional) -->
-    <HorizontalScrollView
-        android:id="@+id/hsv_quick_replies"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:padding="8dp"
-        android:visibility="gone">
-
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal">
-
-            <Button
-                android:id="@+id/btn_quick_reply_1"
-                android:layout_width="wrap_content"
-                android:layout_height="36dp"
-                android:layout_marginEnd="8dp"
-                android:text="안녕하세요"
-                android:textSize="12sp"
-                android:backgroundTint="@color/teal_200"
-                style="?android:attr/buttonStyleSmall" />
-
-            <Button
-                android:id="@+id/btn_quick_reply_2"
-                android:layout_width="wrap_content"
-                android:layout_height="36dp"
-                android:layout_marginEnd="8dp"
-                android:text="상태 확인"
-                android:textSize="12sp"
-                android:backgroundTint="@color/teal_200"
-                style="?android:attr/buttonStyleSmall" />
-
-            <Button
-                android:id="@+id/btn_quick_reply_3"
-                android:layout_width="wrap_content"
-                android:layout_height="36dp"
-                android:layout_marginEnd="8dp"
-                android:text="감사합니다"
-                android:textSize="12sp"
-                android:backgroundTint="@color/teal_200"
-                style="?android:attr/buttonStyleSmall" />
-
-        </LinearLayout>
-
-    </HorizontalScrollView>
 
 </LinearLayout>
