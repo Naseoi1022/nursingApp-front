@@ -290,7 +290,7 @@ res/layout/
 
 ## 📈 최근 변경 사항
 
-### 2024-01-19: Caregiver 공지사항 네비게이션 개선
+### v2: Caregiver 공지사항 네비게이션 개선
 **변경 내용**: `CaregiverMainFragment.java:52-54`
 - **이전**: 공지사항 버튼 → `NoticeListFragment` (공지사항 목록 조회)
 - **현재**: 공지사항 버튼 → `WriteNoticeFragment` (공지사항 직접 작성)
