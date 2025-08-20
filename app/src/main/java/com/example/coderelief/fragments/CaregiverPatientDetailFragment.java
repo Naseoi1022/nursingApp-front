@@ -17,7 +17,7 @@ import com.example.coderelief.R;
 public class CaregiverPatientDetailFragment extends Fragment {
     
     private TextView tvTitle, tvPatientName, tvPatientInfo;
-    private Button btnMealRecord, btnActivityRecord, btnIndividualNotice;
+    private Button btnMealRecord, btnActivityRecord, btnNewsWrite, btnIndividualNotice;
     
     private String patientName;
     private String userRole;
@@ -45,6 +45,7 @@ public class CaregiverPatientDetailFragment extends Fragment {
         tvPatientInfo = view.findViewById(R.id.tv_patient_info);
         btnMealRecord = view.findViewById(R.id.btn_meal_record);
         btnActivityRecord = view.findViewById(R.id.btn_activity_record);
+        btnNewsWrite = view.findViewById(R.id.btn_news_write);
         btnIndividualNotice = view.findViewById(R.id.btn_individual_notice);
     }
     
@@ -93,6 +94,20 @@ public class CaregiverPatientDetailFragment extends Fragment {
             Bundle args = new Bundle();
             args.putString("patient_name", patientName);
             args.putString("user_role", userRole);
+            fragment.setArguments(args);
+            ((DashboardActivity) requireActivity()).navigateToFragment(fragment);
+        });
+        
+        btnNewsWrite.setOnClickListener(v -> {
+            NewsWriteFragment fragment = new NewsWriteFragment();
+            Bundle args = new Bundle();
+            args.putString("patient_name", patientName);
+            args.putString("user_role", userRole);
+            // 추가 환자 정보도 전달 (Bundle에서 가져온 경우)
+            Bundle currentArgs = getArguments();
+            if (currentArgs != null) {
+                args.putLong("patient_id", currentArgs.getLong("patient_id", 0L));
+            }
             fragment.setArguments(args);
             ((DashboardActivity) requireActivity()).navigateToFragment(fragment);
         });

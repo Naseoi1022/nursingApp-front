@@ -15,7 +15,7 @@ import com.example.coderelief.R;
 
 public class GuardianMainFragment extends Fragment {
     
-    private Button btnPatientList, btnNewsMenu, btnChat, btnSchedule;
+    private Button btnPatientList, btnChat, btnSchedule;
     
     @Nullable
     @Override
@@ -34,7 +34,6 @@ public class GuardianMainFragment extends Fragment {
     
     private void initViews(View view) {
         btnPatientList = view.findViewById(R.id.btn_patient_list);
-        btnNewsMenu = view.findViewById(R.id.btn_news_menu);
         btnChat = view.findViewById(R.id.btn_chat);
         btnSchedule = view.findViewById(R.id.btn_schedule);
     }
@@ -48,13 +47,8 @@ public class GuardianMainFragment extends Fragment {
             ((DashboardActivity) requireActivity()).navigateToFragment(fragment);
         });
         
-        btnNewsMenu.setOnClickListener(v -> {
-            GuardianNewsFragment fragment = new GuardianNewsFragment();
-            ((DashboardActivity) requireActivity()).navigateToFragment(fragment);
-        });
-        
         btnChat.setOnClickListener(v -> {
-            ChatFragment fragment = new ChatFragment();
+            GuardianChatSelectionFragment fragment = new GuardianChatSelectionFragment();
             ((DashboardActivity) requireActivity()).navigateToFragment(fragment);
         });
         

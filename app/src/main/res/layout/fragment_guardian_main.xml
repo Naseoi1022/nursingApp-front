@@ -25,31 +25,23 @@
         android:id="@+id/btn_patient_list"
         android:layout_width="match_parent"
         android:layout_height="60dp"
-        android:text="내가족보기"
+        android:text="우리 가족"
         android:textSize="16sp"
-        android:layout_marginBottom="16dp" />
-
-    <Button
-        android:id="@+id/btn_news_menu"
-        android:layout_width="match_parent"
-        android:layout_height="60dp"
-        android:text="소식 메뉴"
-        android:textSize="16sp"
-        android:layout_marginBottom="16dp" />
+        android:layout_marginBottom="20dp" />
 
     <Button
         android:id="@+id/btn_chat"
         android:layout_width="match_parent"
         android:layout_height="60dp"
-        android:text="요양원과 채팅"
+        android:text="채팅하기"
         android:textSize="16sp"
-        android:layout_marginBottom="16dp" />
+        android:layout_marginBottom="20dp" />
 
     <Button
         android:id="@+id/btn_schedule"
         android:layout_width="match_parent"
         android:layout_height="60dp"
-        android:text="일정확인"
+        android:text="일정 보기"
         android:textSize="16sp" />
 
 </LinearLayout>

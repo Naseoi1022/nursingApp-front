@@ -35,8 +35,10 @@ public class ChatFragment extends Fragment {
     private FloatingActionButton fabSendMessage;
     
     private String chatType; // "guardian", "caregiver", "care_center"
-    private int patientId;
+    private long patientId;
     private int chatId;
+    private String familyName;
+    private String roomNumber;
     
     @Nullable
     @Override
@@ -79,17 +81,21 @@ public class ChatFragment extends Fragment {
         Bundle args = getArguments();
         if (args != null) {
             chatType = args.getString("chat_type", "guardian");
-            patientId = args.getInt("patient_id", -1);
+            patientId = args.getLong("patient_id", -1L);
             chatId = args.getInt("chat_id", -1);
+            familyName = args.getString("family_name", "");
+            roomNumber = args.getString("room_number", "");
         } else {
             chatType = "guardian";
-            patientId = -1;
+            patientId = -1L;
             chatId = -1;
+            familyName = "";
+            roomNumber = "";
         }
     }
     
     private void setupChatInfo() {
-        // Setup chat header based on chat type
+        // Setup chat header based on chat type and family information
         switch (chatType) {
             case "guardian":
                 tvChatUserName.setText("보호자");
@@ -100,8 +106,13 @@ public class ChatFragment extends Fragment {
                 tvChatStatus.setText("온라인");
                 break;
             case "care_center":
-                tvChatUserName.setText("요양원");
-                tvChatStatus.setText("온라인");
+                if (!familyName.isEmpty()) {
+                    tvChatUserName.setText(familyName + "님 요양원");
+                    tvChatStatus.setText(roomNumber.isEmpty() ? "온라인" : roomNumber + " | 온라인");
+                } else {
+                    tvChatUserName.setText("요양원");
+                    tvChatStatus.setText("온라인");
+                }
                 break;
             default:
                 tvChatUserName.setText("채팅");
@@ -109,7 +120,7 @@ public class ChatFragment extends Fragment {
                 break;
         }
         
-        // TODO: Load actual user avatar
+        // TODO: Load actual user avatar based on family/care center
         // Glide.with(this).load(avatarUrl).into(ivChatUserAvatar);
     }
     

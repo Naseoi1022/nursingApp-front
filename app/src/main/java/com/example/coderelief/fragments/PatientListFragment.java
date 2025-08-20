@@ -4,25 +4,33 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
-import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.coderelief.DashboardActivity;
 import com.example.coderelief.R;
+import com.example.coderelief.adapters.PatientAdapter;
+import com.example.coderelief.adapters.FamilyMemberAdapter;
+import com.example.coderelief.models.Patient;
 
-public class PatientListFragment extends Fragment {
+import java.util.ArrayList;
+import java.util.List;
+
+public class PatientListFragment extends Fragment implements PatientAdapter.OnPatientActionListener, FamilyMemberAdapter.OnFamilyActionListener {
     
     private TextView tvTitle;
-    private Button btnPatient1Meal, btnPatient1Activity;
-    private Button btnPatient2Meal, btnPatient2Activity;
-    private Button btnPatient3Meal, btnPatient3Activity;
+    private RecyclerView recyclerViewPatients;
+    private PatientAdapter patientAdapter;
+    private FamilyMemberAdapter familyMemberAdapter;
     
     private String userRole;
+    private List<Patient> patients;
     
     @Nullable
     @Override
@@ -37,17 +45,13 @@ public class PatientListFragment extends Fragment {
         
         initViews(view);
         getUserRole();
-        setupClickListeners();
+        setupRecyclerView();
+        loadSamplePatients();
     }
     
     private void initViews(View view) {
         tvTitle = view.findViewById(R.id.tv_title);
-        btnPatient1Meal = view.findViewById(R.id.btn_patient1_meal);
-        btnPatient1Activity = view.findViewById(R.id.btn_patient1_activity);
-        btnPatient2Meal = view.findViewById(R.id.btn_patient2_meal);
-        btnPatient2Activity = view.findViewById(R.id.btn_patient2_activity);
-        btnPatient3Meal = view.findViewById(R.id.btn_patient3_meal);
-        btnPatient3Activity = view.findViewById(R.id.btn_patient3_activity);
+        recyclerViewPatients = view.findViewById(R.id.recycler_view_patients);
     }
     
     private void getUserRole() {
@@ -66,43 +70,105 @@ public class PatientListFragment extends Fragment {
         }
     }
     
-    private void setupClickListeners() {
-        // Patient 1 buttons - 소식 작성, 보호자 연락
-        btnPatient1Meal.setOnClickListener(v -> navigateToNewsWrite("김영희"));
-        btnPatient1Activity.setOnClickListener(v -> navigateToGuardianContact("김영희"));
+    private void setupRecyclerView() {
+        recyclerViewPatients.setLayoutManager(new LinearLayoutManager(getContext()));
         
-        // Patient 2 buttons - 소식 작성, 보호자 연락
-        btnPatient2Meal.setOnClickListener(v -> navigateToNewsWrite("박철수"));
-        btnPatient2Activity.setOnClickListener(v -> navigateToGuardianContact("박철수"));
-        
-        // Patient 3 buttons - 소식 작성, 보호자 연락
-        btnPatient3Meal.setOnClickListener(v -> navigateToNewsWrite("이미영"));
-        btnPatient3Activity.setOnClickListener(v -> navigateToGuardianContact("이미영"));
-    }
-    
-    private void navigateToNewsWrite(String patientName) {
-        // Navigate to news writing screen for the patient
-        if (getContext() != null) {
-            android.widget.Toast.makeText(getContext(), 
-                patientName + " 환자 소식 작성 화면으로 이동", 
-                android.widget.Toast.LENGTH_SHORT).show();
+        if ("caregiver".equals(userRole)) {
+            // 직원용 - 기존 PatientAdapter 사용
+            patientAdapter = new PatientAdapter(this);
+            recyclerViewPatients.setAdapter(patientAdapter);
+        } else {
+            // 보호자용 - FamilyMemberAdapter 사용
+            familyMemberAdapter = new FamilyMemberAdapter(this);
+            recyclerViewPatients.setAdapter(familyMemberAdapter);
         }
-        // TODO: Create and navigate to NewsWriteFragment
-        // NewsWriteFragment fragment = new NewsWriteFragment();
-        // Bundle args = new Bundle();
-        // args.putString("patient_name", patientName);
-        // fragment.setArguments(args);
-        // ((DashboardActivity) requireActivity()).navigateToFragment(fragment);
     }
     
-    private void navigateToGuardianContact(String patientName) {
-        // Navigate to guardian contact screen
+    private void loadSamplePatients() {
+        // TODO: 실제 구현에서는 Repository나 API에서 데이터 로드
+        patients = new ArrayList<>();
+        patients.add(new Patient(1L, "김영희", 80, "101", "3"));
+        patients.add(new Patient(2L, "박철수", 85, "102", "2"));
+        patients.add(new Patient(3L, "이미영", 78, "103", "4"));
+        
+        if ("caregiver".equals(userRole)) {
+            patientAdapter.updatePatients(patients);
+        } else {
+            familyMemberAdapter.updateFamilyMembers(patients);
+        }
+    }
+    
+    // PatientAdapter.OnPatientActionListener 구현 (직원용)
+    @Override
+    public void onPatientDetailClick(Patient patient) {
+        CaregiverPatientDetailFragment fragment = new CaregiverPatientDetailFragment();
+        Bundle args = new Bundle();
+        args.putLong("patient_id", patient.getPatientId());
+        args.putString("patient_name", patient.getName());
+        args.putInt("patient_age", patient.getAge());
+        args.putString("room_number", patient.getRoomNumber());
+        args.putString("care_level", patient.getCareLevel());
+        args.putString("user_role", userRole);
+        fragment.setArguments(args);
+        
+        ((DashboardActivity) requireActivity()).navigateToFragment(fragment);
+    }
+    
+    @Override
+    public void onContactGuardianClick(Patient patient) {
         ChatFragment fragment = new ChatFragment();
         Bundle args = new Bundle();
         args.putString("chat_type", "guardian");
-        args.putString("patient_name", patientName);
+        args.putLong("patient_id", patient.getPatientId());
+        args.putString("patient_name", patient.getName());
+        args.putString("user_role", userRole);
         fragment.setArguments(args);
         ((DashboardActivity) requireActivity()).navigateToFragment(fragment);
+    }
+    
+    // FamilyMemberAdapter.OnFamilyActionListener 구현 (보호자용)
+    @Override
+    public void onFamilyDetailClick(Patient familyMember) {
+        GuardianPatientDetailFragment fragment = new GuardianPatientDetailFragment();
+        Bundle args = new Bundle();
+        args.putLong("patient_id", familyMember.getPatientId());
+        args.putString("patient_name", familyMember.getName());
+        args.putInt("patient_age", familyMember.getAge());
+        args.putString("room_number", familyMember.getRoomNumber());
+        args.putString("care_level", familyMember.getCareLevel());
+        args.putString("user_role", userRole);
+        // 요양원 이름도 전달 (실제로는 DB에서 조회)
+        args.putString("care_center_name", getCareCenterName(familyMember.getName()));
+        fragment.setArguments(args);
+        
+        ((DashboardActivity) requireActivity()).navigateToFragment(fragment);
+    }
+    
+    @Override
+    public void onChatWithCenterClick(Patient familyMember) {
+        ChatFragment fragment = new ChatFragment();
+        Bundle args = new Bundle();
+        args.putString("chat_type", "care_center");
+        args.putLong("patient_id", familyMember.getPatientId());
+        args.putString("patient_name", familyMember.getName());
+        args.putString("user_role", userRole);
+        args.putString("care_center_name", getCareCenterName(familyMember.getName()));
+        fragment.setArguments(args);
+        ((DashboardActivity) requireActivity()).navigateToFragment(fragment);
+    }
+    
+    private String getCareCenterName(String familyName) {
+        // TODO: 실제로는 Patient 모델에 careCenterName 필드 추가하거나 DB 조인으로 조회
+        switch (familyName) {
+            case "김영희":
+                return "행복한 노인요양원";
+            case "박철수":
+                return "사랑채 요양원";
+            case "이미영":
+                return "평안 실버케어";
+            default:
+                return "요양원";
+        }
     }
     
 }

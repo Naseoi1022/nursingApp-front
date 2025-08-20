@@ -83,6 +83,15 @@
                     android:backgroundTint="@color/teal_700" />
 
                 <Button
+                    android:id="@+id/btn_news_write"
+                    android:layout_width="match_parent"
+                    android:layout_height="60dp"
+                    android:text="소식 입력"
+                    android:textSize="16sp"
+                    android:layout_marginBottom="12dp"
+                    android:backgroundTint="@color/purple_500" />
+
+                <Button
                     android:id="@+id/btn_individual_notice"
                     android:layout_width="match_parent"
                     android:layout_height="60dp"

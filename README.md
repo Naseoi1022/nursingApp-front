@@ -64,18 +64,27 @@ MainActivity (메인 화면)
 **GuardianMainFragment**
 - [x] 4개 메뉴 버튼: 내가족보기, 소식메뉴, 요양원과 채팅, 일정확인
 
-**PatientListFragment (보호자용)**
-- [x] 환자 카드 기반 레이아웃
-- [x] 3명의 샘플 환자: 김영희(80세,101호), 박철수(85세,102호), 이미영(78세,103호)
-- [x] 각 카드별 2개 버튼: "소식 작성", "보호자 연락"
-- [x] 소식 작성 → NewsWriteFragment 이동 (미구현)
-- [x] 보호자 연락 → ChatFragment 이동
+**PatientListFragment (역할별 구분 동적 관리)**
+- [x] **보호자용**: FamilyMemberAdapter + item_family_member.xml (가족 용어 사용)
+- [x] **직원용**: PatientAdapter + item_patient.xml (수급자 용어 사용)
+- [x] **스키마 기반 Patient 모델 클래스**
+- [x] 무제한 환자/가족 지원 (하드코딩 제거)
+- [x] **보호자 버튼**: '자세히 보기', '요양원과 채팅'
+- [x] **직원 버튼**: '상세정보', '보호자 연락'
+- [x] 요양원 정보 표시 (보호자용 - 여러 요양원 고려)
 
-**PatientDetailFragment (정보 조회용)**
+**PatientDetailFragment (보호자용 정보 조회)**
 - [x] 급여 정보 표시 (식사현황, 투약현황, 건강상태)
 - [x] 활동 정보 표시 (오전/오후/저녁 활동 내역)
 - [x] detail_type 파라미터로 급여/활동 구분
 - [x] 깔끔한 카드 기반 레이아웃
+
+**GuardianPatientDetailFragment (보호자 전용 가족 상세)**
+- [x] **coderelief1 GuardianPatientDetailScreenPreview 기반** 구현
+- [x] 가족 기본 정보 (이름, 나이, 방호실, 요양등급, 입소일, 관계)
+- [x] **입소 요양원 상세 정보** (요양원명, 주소, 연락처, 담당간호사)
+- [x] **2개 주요 버튼**: 🍽️ 오늘의 급여 확인, 🎯 오늘의 활동 확인
+- [x] PatientDetailFragment로 연결 (meal/activity 타입별)
 
 ### 3. 요양원 직원 (Caregiver) 화면 구현
 
@@ -83,10 +92,10 @@ MainActivity (메인 화면)
 - [x] 4개 메뉴 버튼: 수급자 리스트, 공지사항, 면담/면회/상담 일정, 일정 관리
 - [x] 공지사항 버튼: WriteNoticeFragment로 직접 연결 (효율적인 워크플로우)
 
-**PatientListFragment (직원용)**
-- [x] 역할 기반 버튼 기능 차별화
-- [x] 직원: 소식 작성 + 보호자 연락 버튼
-- [x] 보호자: 정보 조회용 버튼 (기존 기능 유지)
+**PatientListFragment (직원용 - 동일한 RecyclerView 구조)**
+- [x] 역할 기반 UI 동일 (Guardian/Caregiver 공용)
+- [x] 동적 환자 목록으로 확장성 확보
+- [x] 스키마 기반 데이터 처리로 API 연동 준비 완료
 
 **CaregiverPatientDetailFragment**
 - [x] 환자 기본 정보 표시 (나이, 방호실, 요양등급, 입소일, 보호자 정보)
@@ -131,21 +140,32 @@ MainActivity (메인 화면)
 
 ## 📁 주요 파일 구조
 
-### Java Fragments
+### Java 구조
 ```
-com.example.coderelief.fragments/
-├── GuardianMainFragment.java          // 보호자 메인 메뉴
-├── CaregiverMainFragment.java         // 직원 메인 메뉴
-├── PatientListFragment.java          // 환자 목록 (역할별 기능 분화)
-├── PatientDetailFragment.java        // 환자 정보 조회
-├── CaregiverPatientDetailFragment.java    // 직원용 환자 관리
-├── CaregiverMealRecordFragment.java       // 급여 내역 입력
-├── CaregiverActivityRecordFragment.java   // 활동 프로그램 입력
-├── CaregiverIndividualNoticeFragment.java // 개별 공지 작성
-├── ScheduleFragment.java             // 일정 관리
-├── ChatFragment.java                 // 채팅 기능
-├── ConsultationFragment.java         // 상담 신청
-└── 기타 Fragment들...
+com.example.coderelief/
+├── fragments/
+│   ├── GuardianMainFragment.java          // 보호자 메인 메뉴
+│   ├── CaregiverMainFragment.java         // 직원 메인 메뉴
+│   ├── PatientListFragment.java          // 동적 환자 목록 (RecyclerView)
+│   ├── FindCareCenterFragment.java       // 동적 요양원 검색 (RecyclerView)
+│   ├── PatientDetailFragment.java        // 환자 정보 조회
+│   ├── CaregiverPatientDetailFragment.java    // 직원용 환자 관리 (4개 버튼)
+│   ├── NewsWriteFragment.java            // 소식 작성 (coderelief1 기반)
+│   ├── CaregiverMealRecordFragment.java       // 급여 내역 입력
+│   ├── CaregiverActivityRecordFragment.java   // 활동 프로그램 입력
+│   ├── CaregiverIndividualNoticeFragment.java // 개별 공지 작성
+│   ├── ScheduleFragment.java             // 일정 관리
+│   ├── ChatFragment.java                 // 채팅 기능
+│   └── ConsultationFragment.java         // 상담 신청
+├── models/
+│   ├── Patient.java                      // 스키마 기반 환자 모델
+│   ├── Institution.java                  // 스키마 기반 요양원 모델
+│   └── CareCenter.java                   // 요양원 검색용 모델
+├── adapters/
+│   ├── PatientAdapter.java               // 환자 목록 RecyclerView 어댑터
+│   ├── CareCenterAdapter.java            // 요양원 목록 RecyclerView 어댑터
+│   └── CalendarAdapter.java              // 캘린더 어댑터
+└── 기타 클래스들...
 ```
 
 ### Layout Files
@@ -154,9 +174,13 @@ res/layout/
 ├── activity_main.xml                 // 메인 화면 (2버튼)
 ├── fragment_guardian_main.xml        // 보호자 메인 메뉴
 ├── fragment_caregiver_main.xml       // 직원 메인 메뉴
-├── fragment_patient_list.xml         // 환자 목록 카드
+├── fragment_patient_list.xml         // 동적 환자 목록 (RecyclerView)
+├── fragment_find_care_center.xml     // 동적 요양원 검색 (RecyclerView + 지도)
+├── item_patient.xml                  // 환자 카드 아이템 레이아웃 (상세정보 + 보호자연락)
+├── item_care_center.xml              // 요양원 카드 아이템 레이아웃
 ├── fragment_patient_detail.xml       // 환자 정보 조회
-├── fragment_caregiver_patient_detail.xml      // 직원용 환자 관리
+├── fragment_caregiver_patient_detail.xml      // 직원용 환자 관리 (4개 버튼)
+├── fragment_news_write.xml           // 소식 작성 폼 (제목, 내용, 사진첨부)
 ├── fragment_caregiver_meal_record.xml         // 급여 내역 입력 폼
 ├── fragment_caregiver_activity_record.xml     // 활동 프로그램 입력 폼
 ├── fragment_caregiver_individual_notice.xml   // 개별 공지 작성 폼
@@ -183,30 +207,46 @@ res/layout/
 
 ## 🔄 사용자 플로우
 
-### 보호자 플로우
+### 보호자 플로우 (단순화 완료)
 ```
-로그인 (Guardian) → GuardianMainFragment
-├── 내가족보기 → PatientListFragment → 소식 작성 / 보호자 연락
-├── 소식 메뉴 → GuardianNewsFragment
-├── 요양원과 채팅 → ChatFragment
-└── 일정확인 → ScheduleFragment (읽기 전용)
+로그인 (Guardian) → GuardianMainFragment (3개 메뉴)
+├── 우리 가족 → PatientListFragment (보호자용 - FamilyMemberAdapter)
+│   └── 가족 선택 → GuardianPatientDetailFragment (통합 강화)
+│       ├── 📸 최근 사진 (가족별 활동 사진)
+│       ├── 📢 가족 전용 소식 (개별 공지사항)
+│       ├── 오늘의 급여 확인 → PatientDetailFragment(meal)
+│       └── 오늘의 활동 확인 → PatientDetailFragment(activity)
+│   └── 요양원과 채팅 → ChatFragment (care_center 타입)
+├── 채팅하기 → 스마트 가족별 채팅 (1인: 직접, 2인: 선택, 3인+: Dialog)
+└── 일정 보기 → ScheduleFragment (읽기 전용)
 ```
 
-### 요양원 직원 플로우
+### 요양원 직원 플로우 (기존 유지)
 ```
 로그인 (Caregiver) → CaregiverMainFragment
-├── 수급자 리스트 → PatientListFragment → 소식 작성 / 보호자 연락
+├── 수급자 리스트 → PatientListFragment (직원용 - PatientAdapter)
+│   └── 환자 선택 → CaregiverPatientDetailFragment
+│       ├── 급여 내역 입력 → CaregiverMealRecordFragment
+│       ├── 활동 프로그램 입력 → CaregiverActivityRecordFragment
+│       ├── 소식 입력 → NewsWriteFragment
+│       └── 개별 공지 작성 → CaregiverIndividualNoticeFragment
+│   └── 보호자 연락 → ChatFragment (guardian 타입)
 ├── 공지사항 → WriteNoticeFragment (직접 공지사항 작성)
 ├── 면담/면회/상담 일정 → ScheduleFragment
 └── 일정 관리 → ScheduleFragment (관리 모드)
 ```
 
-### 직원 환자 관리 플로우
+### 역할별 UI 분리 특징 (NEW)
 ```
-수급자 리스트 → 환자 선택 → CaregiverPatientDetailFragment
-├── 급여 내역 입력 → CaregiverMealRecordFragment
-├── 활동 프로그램 입력 → CaregiverActivityRecordFragment  
-└── 개별 공지 작성 → CaregiverIndividualNoticeFragment
+보호자 (Guardian):
+ - 용어: '가족' 사용, '자세히 보기', '요양원과 채팅'
+ - 요양원 정보 표시 (여러 요양원 고려)
+ - 전용 GuardianPatientDetailFragment
+ 
+직원 (Caregiver):
+ - 용어: '수급자', '상세정보', '보호자 연락'
+ - 기존 CaregiverPatientDetailFragment 유지
+ - 소식 작성 기능 포함
 ```
 
 ---
@@ -239,14 +279,17 @@ res/layout/
 - [x] ~~프로젝트 배경 지식 분석 완료~~ (PDF 문서 기반)
 - [x] ~~기술 스택별 버튼 기능 매핑 문서 작성~~ (58개 버튼 분석)
 - [x] ~~데이터베이스 스키마 설계~~ (7개 테이블, 조원 협의 완료)
+- [x] ~~NewsWriteFragment 구현 완료~~ (coderelief1 WriteNewsScreenPreview 기반)
+- [ ] **GuardianChatSelectionFragment RecyclerView 최적화** - 불필요한 UI 요소 제거
+- [ ] **채팅 선택용 전용 어댑터 및 레이아웃 생성 고려** (간소화된 UI)
 - [ ] **팀원 구현 UI 파일 분석 및 실제 버튼 ID 매핑** (대기 중)
 - [ ] 채팅 시스템용 테이블 추가 (chat_room, chat_message)
 - [ ] Spring Boot API 엔드포인트 설계
 - [ ] 팀원별 버튼 기능 구현 시작
 
 ### 단기 작업 (UI 구조 완성)
-- [ ] NewsWriteFragment 구현 (소식 작성 화면)
-- [ ] FindCareCenterFragment 상세 구현
+- [x] ~~NewsWriteFragment 구현~~ (소식 작성 화면 완료)
+- [ ] FindCareCenterFragment 상세 구현 (지도 영역 팀원 작업)
 - [ ] GuardianNewsFragment 뉴스 피드 구현
 - [ ] NoticeListFragment 공지사항 목록
 
@@ -307,21 +350,101 @@ res/layout/
 
 ### 🔧 현재 작업 가능한 플로우
 1. **메인 → 로그인 → 역할별 메인 메뉴** ✅
-2. **보호자: 내가족보기 → 환자 선택 → 소식작성/보호자연락** ✅
-3. **직원: 수급자리스트 → 환자 선택 → 관리 메뉴 → 각종 입력 화면** ✅
-4. **일정 관리 (역할별 권한 차별화)** ✅
+2. **보호자: 내가족보기 → 동적 가족 목록 → 가족 상세정보/요양원채팅** ✅
+3. **직원: 수급자리스트 → 동적 환자 목록 → 환자상세관리 → 소식작성/급여기록/활동기록** ✅
+6. **보호자 전용: 가족 상세정보 → 오늘의 급여/활동 확인** ✅
+4. **요양원 찾기 → 동적 요양원 목록 → 상세정보** ✅
+5. **일정 관리 (역할별 권한 차별화)** ✅
 
 ### 📊 진행률
-- **UI 구조**: 85% 완성
-- **기본 네비게이션**: 90% 완성  
-- **팀 협업 체계**: 80% 완성 (문서화, 버튼 매핑, DB 스키마)
-- **데이터 연동**: 15% (DB 스키마 설계 완료)
-- **버튼 기능 구현**: 31% (58개 중 18개 완료)
-- **고급 기능**: 10%
+- **UI 구조**: 99% 완성 (동적 구조 + 역할별 UI 분리 완료)
+- **기본 네비게이션**: 99% 완성 (보호자/직원 전용 플로우)
+- **동적 데이터 처리**: 90% 완성 (역할별 어댑터 + 스키마 기반 모델)
+- **팀 협업 체계**: 97% 완성 (문서화, 스키마 매핑, UI 분리 완료)
+- **데이터 연동 준비**: 88% (스키마 기반 모델 + 역할별 데이터 처리)
+- **핵심 기능 구현**: 80% (동적 관리 + 소식 작성 + 보호자 UI)
+- **API 연동 준비**: 78% (Repository 패턴 대기, 역할별 구조 완성)
 
 ---
 
 ## 📈 최근 변경 사항
+
+### v4.3: 보호자 메뉴 단순화 및 기능 통합 최적화 (2025-08-20)
+**주요 업데이트**:
+- [x] **보호자 메뉴 단순화**: 4개 → 3개 메뉴로 변경 (소식 메뉴 제거)
+- [x] **GuardianPatientDetailFragment 기능 통합**: 기존 소식 메뉴 기능을 가족별로 통합 제공
+- [x] **📸 최근 사진 섹션 추가**: 가족별 활동 사진 목록 제공
+- [x] **📢 가족 전용 소식 섹션 추가**: 개별 공지사항, 처방 변경, 면회 일정 등 제공
+- [x] **메뉴 버튼명 개선**: '내가족보기' → '우리 가족', '요양원과 채팅' → '채팅하기'
+- [x] **중복 기능 제거**: 소식 메뉴와 가족 상세의 기능 중복 해결
+- [x] **사용자 혼동 방지**: 명확한 정보 접근 경로 제공
+
+**삭제된 파일**:
+- GuardianNewsFragment 사용 중단 (기능은 GuardianPatientDetailFragment에 통합)
+
+**수정된 파일**:
+- `layout/fragment_guardian_main.xml` - 3개 메뉴로 단순화
+- `fragments/GuardianMainFragment.java` - btn_news_menu 관련 코드 제거
+- `layout/fragment_guardian_patient_detail.xml` - 사진/공지사항 섹션 추가
+- `fragments/GuardianPatientDetailFragment.java` - 새로운 섹션 데이터 로딩 로직 추가
+
+### v4.2: 보호자/직원 UI 완전 분리 및 역할별 최적화 (2025-08-20)
+**주요 업데이트**:
+- [x] **보호자 전용 UI 구현**: GuardianPatientDetailFragment + FamilyMemberAdapter
+- [x] **용어 체계 분리**: '환자' vs '가족', '상세정보' vs '자세히 보기'
+- [x] **요양원 정보 표시**: 보호자가 여러 요양원에 가족 입소 경우 고려
+- [x] **coderelief1 GuardianPatientDetailScreenPreview 기반** 보호자 전용 상세 화면
+- [x] **역할별 네비게이션 분기**: PatientListFragment에서 역할 인식 후 다른 어댑터 사용
+- [x] **채팅 타입 구분**: care_center vs guardian 타입으로 채팅상대 구분
+- [x] **2개 주요 버튼**: 오늘의 급여/활동 확인 버튼으로 PatientDetailFragment 연결
+
+**새로 생성된 파일**:
+- `layout/item_family_member.xml` - 보호자용 가족 아이템 (요양원 정보 포함)
+- `layout/fragment_guardian_patient_detail.xml` - 보호자 전용 가족 상세 화면
+- `fragments/GuardianPatientDetailFragment.java` - coderelief1 기반 보호자 전용 Fragment
+- `adapters/FamilyMemberAdapter.java` - 보호자용 가족 목록 어댑터
+
+**수정된 파일**:
+- `fragments/PatientListFragment.java` - 역할별 어댑터 분기 로직 추가
+
+### v4.1: NewsWriteFragment 구현 및 UI 플로우 완성 (2025-08-20)
+**주요 업데이트**:
+- [x] **NewsWriteFragment 완전 구현** (coderelief1 WriteNewsScreenPreview 기반)
+- [x] **완전한 소식 작성 플로우**: 환자 목록 → 상세정보 → 소식 작성 → 게시/임시저장
+- [x] **UI 플로우 재구성**: coderelief1 staffscreens.kt 패턴 적용
+- [x] **환자별 소식 작성**: patient_id 전달 및 환자 정보 표시
+- [x] **Material Design 완전 적용**: TextInputLayout, MaterialCardView, 일관된 색상
+- [x] **유효성 검사**: 제목/내용 필수 입력 검증
+- [x] **사진 첨부 영역**: 갤러리/카메라 선택 준비 (UI 완료)
+- [x] **임시저장/게시 기능**: 기본 로직 구현 (API 연동 대기)
+
+**새로 생성된 파일**:
+- `fragments/NewsWriteFragment.java`, `layout/fragment_news_write.xml`
+
+**수정된 파일**:
+- `CaregiverPatientDetailFragment.java` - NewsWriteFragment 연결 및 patient_id 전달
+- `docs/FRAGMENT_BUTTON_MAPPING.md` - NewsWriteFragment 추가 및 동적 구조 반영
+
+### v4: 동적 UI 구조 리팩토링 및 스키마 기반 모델 구현 (2025-08-20)
+**주요 업데이트**:
+- [x] **PatientListFragment → RecyclerView 기반으로 완전 리팩토링**
+- [x] **FindCareCenterFragment → RecyclerView 기반으로 완전 리팩토링** (지도 영역 보존)
+- [x] **스키마 기반 모델 클래스 구현**: Patient, Institution, CareCenter
+- [x] **동적 어댑터 구현**: PatientAdapter, CareCenterAdapter
+- [x] **아이템 레이아웃 생성**: item_patient.xml, item_care_center.xml
+- [x] **하드코딩 제거**: 환자1/환자2/환자3, 요양원1/요양원2/요양원3 버튼 삭제
+- [x] **확장성 확보**: 무제한 환자/요양원 지원
+- [x] **API 연동 준비**: 스키마 기반 데이터 처리 구조 완성
+
+**새로 생성된 파일**:
+- `models/Patient.java`, `models/Institution.java`, `models/CareCenter.java`
+- `adapters/PatientAdapter.java`, `adapters/CareCenterAdapter.java`
+- `layout/item_patient.xml`, `layout/item_care_center.xml`
+
+**수정된 파일**:
+- `PatientListFragment.java` - RecyclerView 기반으로 완전 재작성
+- `FindCareCenterFragment.java` - RecyclerView 기반으로 리팩토링
+- `fragment_patient_list.xml`, `fragment_find_care_center.xml` - 동적 구조로 변경
 
 ### v3: 프로젝트 배경 지식 통합 및 팀 협업 체계 구축 (2025-08-19)
 **주요 업데이트**:
@@ -375,7 +498,8 @@ res/layout/
 
 ---
 
-*마지막 업데이트: 2025년 8월 19일*  
+*마지막 업데이트: 2025년 8월 20일*  
 *프로젝트 경로: C:\CodeRelief*  
 *프로젝트: 안심:코드 팀 (초고령사회 대응 요양원 신뢰도 향상 시스템)*  
-*기술 스택: Android Studio (Java) + Spring Boot + MySQL + AWS EC2*
+*기술 스택: Android Studio (Java) + Spring Boot + MySQL + AWS EC2*  
+*역할별 UI 분리: Guardian(보호자) vs Caregiver(직원) 전용 인터페이스*

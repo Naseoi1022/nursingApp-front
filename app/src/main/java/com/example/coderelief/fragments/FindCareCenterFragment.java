@@ -4,18 +4,26 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.coderelief.DashboardActivity;
 import com.example.coderelief.R;
+import com.example.coderelief.adapters.CareCenterAdapter;
+import com.example.coderelief.models.CareCenter;
 
-public class FindCareCenterFragment extends Fragment {
+import java.util.ArrayList;
+import java.util.List;
+
+public class FindCareCenterFragment extends Fragment implements CareCenterAdapter.OnCareCenterActionListener {
     
-    private Button btnDetail1, btnDetail2, btnDetail3;
+    private RecyclerView recyclerViewCareCenters;
+    private CareCenterAdapter careCenterAdapter;
+    private List<CareCenter> careCenters;
     
     @Nullable
     @Override
@@ -29,25 +37,37 @@ public class FindCareCenterFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         
         initViews(view);
-        setupClickListeners();
+        setupRecyclerView();
+        loadSampleCareCenters();
     }
     
     private void initViews(View view) {
-        btnDetail1 = view.findViewById(R.id.btn_detail_1);
-        btnDetail2 = view.findViewById(R.id.btn_detail_2);
-        btnDetail3 = view.findViewById(R.id.btn_detail_3);
+        recyclerViewCareCenters = view.findViewById(R.id.recycler_view_care_centers);
     }
     
-    private void setupClickListeners() {
-        btnDetail1.setOnClickListener(v -> navigateToCareCenterInfo(1));
-        btnDetail2.setOnClickListener(v -> navigateToCareCenterInfo(2));
-        btnDetail3.setOnClickListener(v -> navigateToCareCenterInfo(3));
+    private void setupRecyclerView() {
+        careCenterAdapter = new CareCenterAdapter(this);
+        recyclerViewCareCenters.setLayoutManager(new LinearLayoutManager(getContext()));
+        recyclerViewCareCenters.setAdapter(careCenterAdapter);
     }
     
-    private void navigateToCareCenterInfo(int careCenterId) {
+    private void loadSampleCareCenters() {
+        // TODO: 실제 구현에서는 위치 기반 API에서 데이터 로드
+        careCenters = new ArrayList<>();
+        careCenters.add(new CareCenter(1L, "서울 요양원", "서울시 강남구 역삼동 123-45", "02-1234-5678", 0.8));
+        careCenters.add(new CareCenter(2L, "행복한 요양원", "서울시 서초구 서초동 456-78", "02-2345-6789", 1.2));
+        careCenters.add(new CareCenter(3L, "사랑의 요양원", "서울시 송파구 잠실동 789-12", "02-3456-7890", 2.1));
+        
+        careCenterAdapter.updateCareCenters(careCenters);
+    }
+    
+    // CareCenterAdapter.OnCareCenterActionListener 구현
+    @Override
+    public void onCareCenterDetailClick(CareCenter careCenter) {
         CareCenterInfoFragment fragment = new CareCenterInfoFragment();
         Bundle args = new Bundle();
-        args.putInt("care_center_id", careCenterId);
+        args.putLong("institution_id", careCenter.getInstitutionId());
+        args.putString("care_center_name", careCenter.getName());
         fragment.setArguments(args);
         
         ((DashboardActivity) requireActivity()).navigateToFragment(fragment);
