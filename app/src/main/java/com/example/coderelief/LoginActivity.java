@@ -50,8 +50,8 @@ public class LoginActivity extends AppCompatActivity {
         btnLoginSubmit.setOnClickListener(v -> performLogin());
         
         findViewById(R.id.tv_register).setOnClickListener(v -> {
-            // TODO: Navigate to registration screen
-            Toast.makeText(this, "회원가입 화면으로 이동", Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(this, RegisterActivity.class);
+            startActivity(intent);
         });
         
         toolbar.setNavigationOnClickListener(v -> finish());

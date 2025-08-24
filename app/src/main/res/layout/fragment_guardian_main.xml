@@ -38,6 +38,14 @@
         android:layout_marginBottom="20dp" />
 
     <Button
+        android:id="@+id/btn_notices"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="공지사항"
+        android:textSize="16sp"
+        android:layout_marginBottom="20dp" />
+
+    <Button
         android:id="@+id/btn_schedule"
         android:layout_width="match_parent"
         android:layout_height="60dp"

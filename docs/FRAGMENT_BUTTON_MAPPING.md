@@ -6,23 +6,28 @@
 
 ## 🏠 **메인 네비게이션**
 
-### 1. **GuardianMainFragment** (단순화 완료)
+### 1. **GuardianMainFragment** (2025-08-24 최종 완성)
 | Button ID | 기능 | 구현상태 |
 |-----------|------|----------|
 | `btn_patient_list` | 우리 가족 → PatientListFragment (통합 강화) | ✅ 완료 |
-| `btn_chat` | 채팅하기 → GuardianChatSelectionFragment (가족별 채팅 선택) | ✅ 완료 |
+| `btn_notices` | 공지사항 → NoticeListFragment (읽기 권한) | ✅ 완료 |
+| `btn_chat` | 채팅하기 → GuardianChatSelectionFragment (최적화 완료) | ✅ 완료 |
 | `btn_schedule` | 일정 보기 → ScheduleFragment | ✅ 완료 |
 
-**메뉴 단순화**: 4개 → 3개 메뉴로 변경, '소식 메뉴' 기능을 '우리 가족'에 통합
-**채팅 시스템 개선**: 스마트바 → 전용 선택 화면으로 변경
+**최종 메뉴**: 4개 메뉴 (공지사항 추가)
+**채팅 시스템 최적화**: FamilyChatSelectionAdapter로 전용 UI 완성
+**공지사항 시스템**: NoticeListFragment → NoticeDetailFragment 플로우 완성
 
-### 2. **CaregiverMainFragment**
+### 2. **CaregiverMainFragment** (2025-08-24 중복 제거 완료)
 | Button ID | 기능 | 구현상태 |
 |-----------|------|----------|
 | `btn_recipient_list` | 수급자 리스트 → PatientListFragment(caregiver) | ✅ 완료 |
-| `btn_notices` | 공지사항 → WriteNoticeFragment | ✅ 완료 |
-| `btn_consultation_schedule` | 면담/면회/상담 일정 → ScheduleFragment | ✅ 완료 |
-| `btn_schedule_management` | 일정 관리 → ScheduleFragment(management) | ✅ 완료 |
+| `btn_notices` | 공지사항 → NoticeListFragment (CRUD 권한) | ✅ 완료 |
+| `btn_schedule_management` | 일정 관리 → ScheduleFragment | ✅ 완료 |
+
+**중복 제거**: `btn_consultation_schedule` 제거하여 4개 → 3개 메뉴로 간소화
+**공지사항 개선**: WriteNoticeFragment → NoticeListFragment로 변경 (목록에서 관리)
+**통합 완료**: 면담/면회/상담 일정과 일정 관리를 하나로 통합
 
 ---
 
@@ -37,15 +42,31 @@
 
 **장점**: 가족별 구분된 정보 제공, 중복 기능 제거, 사용자 혼동 방지
 
-### 4. **NoticeListFragment** - 공지사항 목록
+### 4. **NoticeListFragment** - 공지사항 목록 (UI 완성)
 | Button ID | 기능 | 구현상태 |
 |-----------|------|----------|
-| `btn_write_notice` | 공지사항 작성 | ❌ 구현필요 |
-| `fab_write_notice` | 공지사항 작성 (FAB) | ❌ 구현필요 |
-| `btn_search` | 공지사항 검색 | ❌ 구현필요 |
-| `btn_load_more` | 더 많은 공지 로드 | ❌ 구현필요 |
+| `btn_write_notice` | 공지사항 작성 (요양보호사만 표시) | 📱 UI구현 |
+| `fab_write_notice` | 공지사항 작성 FAB (요양보호사만 표시) | 📱 UI구현 |
+| `btn_search` | 공지사항 검색 | 📱 UI구현 |
+| `btn_load_more` | 더 많은 공지 로드 | 📱 UI구현 |
+| **공지사항 아이템 클릭** | NoticeDetailFragment로 네비게이션 | ✅ 구현완료 |
 
-### 5. **WriteNoticeFragment** - 공지사항 작성
+**역할별 UI**: 보호자는 읽기 버튼 숨김, 요양보호사는 작성 버튼 표시
+**네비게이션**: Fragment 전환 및 데이터 전달 완성
+**서버 연동 대기**: 실제 데이터 로딩 및 CRUD 기능 구현 필요
+
+### 5. **NoticeDetailFragment** - 공지사항 상세보기 (신규 추가)
+| Button ID | 기능 | 구현상태 |
+|-----------|------|----------|
+| `btn_edit` | 공지사항 수정 (요양보호사만 표시) | ✅ 구현완료 |
+| `btn_delete` | 공지사항 삭제 (요양보호사만 표시) | ✅ 구현완료 |
+| **Toolbar 뒤로가기** | NoticeListFragment로 복귀 | ✅ 구현완료 |
+
+**역할별 권한**: 보호자는 읽기만, 요양보호사는 수정/삭제 버튼 표시
+**네비게이션 완성**: WriteNoticeFragment(편집모드)로 연결
+**서버 연동 대기**: 실제 공지사항 데이터 로딩 및 수정/삭제 API 호출
+
+### 6. **WriteNoticeFragment** - 공지사항 작성
 | Button ID | 기능 | 구현상태 |
 |-----------|------|----------|
 | `btn_save_draft` | 임시저장 | ❌ 구현필요 |
@@ -248,5 +269,42 @@
 
 ---
 
-*작성일: 2025-08-20*  
-*Fragment 기반 역할별 UI 분리 버전*
+## 🆕 **회원가입 시스템 (2025-08-24 신규 추가)**
+
+### **RegisterActivity** - 역할 선택
+| Button ID | 기능 | 구현상태 |
+|-----------|------|----------|
+| `btn_guardian_register` | 보호자 회원가입 선택 | ✅ 구현완료 |
+| `btn_caregiver_register` | 요양원 직원 회원가입 선택 | ✅ 구현완료 |
+| **Toolbar 뒤로가기** | LoginActivity로 복귀 | ✅ 구현완료 |
+
+### **GuardianRegisterFragment** - 보호자 회원가입
+| Button ID | 기능 | 구현상태 |
+|-----------|------|----------|
+| `btn_register` | 회원가입 제출 | 📱 UI구현 |
+| `btn_cancel` | 역할 선택으로 돌아가기 | ✅ 구현완료 |
+
+**입력 필드**: 아이디, 비밀번호, 비밀번호 확인, 이름, 닉네임, 전화번호
+**실시간 검증**: 비밀번호 일치 확인
+**서버 연동 대기**: 실제 회원가입 API 호출
+
+### **CaregiverRegisterFragment** - 기관직원 회원가입  
+| Button ID | 기능 | 구현상태 |
+|-----------|------|----------|
+| `btn_register` | 회원가입 제출 | 📱 UI구현 |
+| `btn_cancel` | 역할 선택으로 돌아가기 | ✅ 구현완료 |
+
+**추가 입력**: 기관코드 (직접 입력, 보안 강화)
+**기관코드 검증**: 팀원 협의
+**서버 연동 대기**: 기관코드 검증 및 회원가입 API 호출
+
+### **GuardianChatSelectionFragment** - 채팅 선택 최적화
+**어댑터 변경**: FamilyMemberAdapter → FamilyChatSelectionAdapter
+**UI 간소화**: 이름, 요양원, 채팅 아이콘만 표시
+**불필요 요소 제거**: 상세보기 버튼, 사진 영역 제거
+**카드 클릭**: 전체 카드 클릭으로 채팅 바로 시작
+
+---
+
+*최종 업데이트: 2025-08-24*  
+*회원가입 시스템 및 UI 최적화 완성 버전*

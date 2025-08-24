@@ -15,7 +15,7 @@ import com.example.coderelief.R;
 
 public class CaregiverMainFragment extends Fragment {
     
-    private Button btnRecipientList, btnNotices, btnConsultationSchedule, btnScheduleManagement;
+    private Button btnRecipientList, btnNotices, btnScheduleManagement;
     
     @Nullable
     @Override
@@ -35,7 +35,6 @@ public class CaregiverMainFragment extends Fragment {
     private void initViews(View view) {
         btnRecipientList = view.findViewById(R.id.btn_recipient_list);
         btnNotices = view.findViewById(R.id.btn_notices);
-        btnConsultationSchedule = view.findViewById(R.id.btn_consultation_schedule);
         btnScheduleManagement = view.findViewById(R.id.btn_schedule_management);
     }
     
@@ -49,12 +48,7 @@ public class CaregiverMainFragment extends Fragment {
         });
         
         btnNotices.setOnClickListener(v -> {
-            WriteNoticeFragment fragment = new WriteNoticeFragment();
-            ((DashboardActivity) requireActivity()).navigateToFragment(fragment);
-        });
-        
-        btnConsultationSchedule.setOnClickListener(v -> {
-            ScheduleFragment fragment = new ScheduleFragment();
+            NoticeListFragment fragment = new NoticeListFragment();
             Bundle args = new Bundle();
             args.putString("user_role", "caregiver");
             fragment.setArguments(args);
@@ -65,7 +59,6 @@ public class CaregiverMainFragment extends Fragment {
             ScheduleFragment fragment = new ScheduleFragment();
             Bundle args = new Bundle();
             args.putString("user_role", "caregiver");
-            args.putBoolean("management_mode", true);
             fragment.setArguments(args);
             ((DashboardActivity) requireActivity()).navigateToFragment(fragment);
         });

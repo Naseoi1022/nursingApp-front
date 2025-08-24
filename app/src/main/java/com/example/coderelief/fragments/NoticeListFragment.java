@@ -207,16 +207,14 @@ public class NoticeListFragment extends Fragment {
     }
     
     private void onNoticeClick(int noticeId, boolean isImportant) {
-        // TODO: Navigate to notice detail fragment
-        // For now, show a placeholder message
-        if (getContext() != null) {
-            android.widget.Toast.makeText(getContext(), 
-                "공지사항 상세보기 기능은 준비 중입니다 (ID: " + noticeId + ")", 
-                android.widget.Toast.LENGTH_SHORT).show();
-        }
+        NoticeDetailFragment fragment = new NoticeDetailFragment();
+        Bundle args = new Bundle();
+        args.putInt("notice_id", noticeId);
+        args.putString("user_role", userRole);
+        args.putBoolean("is_important", isImportant);
+        fragment.setArguments(args);
         
-        // TODO: Mark notice as read
-        // markNoticeAsRead(noticeId);
+        ((DashboardActivity) requireActivity()).navigateToFragment(fragment);
     }
     
     private void navigateToWriteNotice() {

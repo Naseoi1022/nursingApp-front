@@ -31,6 +31,11 @@
             android:name=".DashboardActivity"
             android:exported="false"
             android:parentActivityName=".MainActivity" />
+            
+        <activity
+            android:name=".RegisterActivity"
+            android:exported="false"
+            android:parentActivityName=".LoginActivity" />
     </application>
 
 </manifest>

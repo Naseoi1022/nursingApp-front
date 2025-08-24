@@ -13,15 +13,15 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.coderelief.DashboardActivity;
 import com.example.coderelief.R;
-import com.example.coderelief.adapters.FamilyMemberAdapter;
+import com.example.coderelief.adapters.FamilyChatSelectionAdapter;
 import com.example.coderelief.models.Patient;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class GuardianChatSelectionFragment extends Fragment implements FamilyMemberAdapter.OnFamilyActionListener {
+public class GuardianChatSelectionFragment extends Fragment implements FamilyChatSelectionAdapter.OnChatSelectionListener {
     private RecyclerView recyclerFamilyChat;
-    private FamilyMemberAdapter familyMemberAdapter;
+    private FamilyChatSelectionAdapter familyChatAdapter;
     private List<Patient> familyMembers;
 
     @Nullable
@@ -41,9 +41,9 @@ public class GuardianChatSelectionFragment extends Fragment implements FamilyMem
     }
     
     private void setupRecyclerView() {
-        familyMemberAdapter = new FamilyMemberAdapter(this);
+        familyChatAdapter = new FamilyChatSelectionAdapter(this);
         recyclerFamilyChat.setLayoutManager(new LinearLayoutManager(getContext()));
-        recyclerFamilyChat.setAdapter(familyMemberAdapter);
+        recyclerFamilyChat.setAdapter(familyChatAdapter);
     }
     
     private void loadFamilyMembers() {
@@ -53,17 +53,11 @@ public class GuardianChatSelectionFragment extends Fragment implements FamilyMem
         familyMembers.add(new Patient(2L, "박철수", 85, "102", "2"));
         familyMembers.add(new Patient(3L, "이미영", 78, "103", "4"));
         
-        familyMemberAdapter.updateFamilyMembers(familyMembers);
+        familyChatAdapter.updateFamilyMembers(familyMembers);
     }
 
     @Override
-    public void onFamilyDetailClick(Patient familyMember) {
-        // 채팅 선택 화면에서는 상세보기 대신 채팅으로 바로 이동
-        onChatWithCenterClick(familyMember);
-    }
-
-    @Override
-    public void onChatWithCenterClick(Patient familyMember) {
+    public void onFamilyChatSelected(Patient familyMember) {
         ChatFragment fragment = new ChatFragment();
         Bundle args = new Bundle();
         args.putString("chat_type", "care_center");
