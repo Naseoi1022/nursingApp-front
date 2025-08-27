@@ -335,4 +335,4 @@ LoginActivity → 회원가입 링크 → RegisterActivity
 *프로젝트 경로: C:\CodeRelief*  
 *프로젝트: 안심:코드 팀 (초고령사회 대응 요양원 신뢰도 향상 시스템)*  
 *기술 스택: Android Studio (Java) + Spring Boot + MySQL + AWS EC2*  
-*상태: UI 시스템 완전 구현 완료, 서버 연동 준비 완료*
+*상태: UI 시스템 완전 구현 완료, 서버 연동 준비 완료*"# nursingApp-front" 
